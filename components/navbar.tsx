@@ -27,9 +27,16 @@ export const Navbar = () => {
   const now = useCurrentTime();
   const formattedTime = dayjs(now).format('dddd, MMMM D, YYYY • hh:mm A');
 
+  const handleKeyDown = (event:any) => {
+    if (event.key === 'Enter') {
+      SearchProvince()
+    }
+  };
+
   const searchInput = (
     <Input
       onChange={(e) => $province.set(e.target.value)}
+      onKeyDown={handleKeyDown}
       aria-label="Search"
       classNames={{
         inputWrapper: "bg-default-100 py-8",
